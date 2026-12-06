@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Librería Paper Kraft, en Cochabamba</title>
   <meta name="description" content="Librería Paper Kraft, papelería en Cochabamba. Lunes a viernes de 10:00 a 19:00. Sábado de 09:00 a 14:30. Teléfono 63926454.">
+  <meta name="theme-color" content="#2f9acb">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:title" content="Librería Paper Kraft">
   <meta property="og:description" content="Papelería en Cochabamba. Lunes a viernes de 10:00 a 19:00. Sábado de 09:00 a 14:30.">
@@ -13,85 +14,174 @@
   <meta property="og:image" content="https://ismadavidaa.github.io/libreria-paper-kraft/assets/estantes.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700&family=Dosis:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"OfficeEquipmentStore","name":"Libreria Paper Kraft","description":"Papelería.","telephone":"+59163926454","image":"https://ismadavidaa.github.io/libreria-paper-kraft/assets/estantes.jpg","address":{"@type":"PostalAddress","addressLocality":"Cochabamba","addressCountry":"BO"},"geo":{"@type":"GeoCoordinates","latitude":-17.3933911,"longitude":-66.1517239},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"14:30"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"6"}}
   </script>
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="#inicio">Paper Kraft</a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
-    <nav id="menu">
-      <a href="#muestra">Muestra</a>
-      <a href="#horario">Horario</a>
-      <a href="#donde">Dónde</a>
-      <a class="btn" href="tel:+59163926454">Llamar</a>
+  <a class="skip" href="#lista">Ir a la lista de útiles</a>
+  <header class="hero" id="inicio">
+    <div class="disc"></div>
+    <nav aria-label="Principal">
+      <a href="#carpeta">Productos</a>
+      <a href="#semana">Horario</a>
+      <a href="#llegar">Cómo llegar</a>
     </nav>
+    <div class="hero-copy">
+      <h1>
+        <span class="sr">Librería Paper Kraft</span>
+        <svg class="logo" viewBox="298 468 656 472" fill="none" stroke="currentColor" aria-hidden="true">
+          <path class="logo-clip" pathLength="1" stroke-width="23" d="M314 766V547A62 62 0 0 1 438 547V875A48.5 48.5 0 0 1 341 875V652A40 40 0 0 1 421 652V755"/>
+          <path class="logo-k" pathLength="1" stroke-width="23" d="M622 542L466 712L604 892"/>
+          <path stroke-width="10" d="M634 710V620H652A14 14 0 0 1 666 634V658.2A14 14 0 0 1 652 672.2H634M678 710V636.0A16.0 16.0 0 0 1 710 636.0V710M678 672H710M722 710V620H740A14 14 0 0 1 754 634V658.2A14 14 0 0 1 740 672.2H722M796 620H780A14 14 0 0 0 766 634V696A14 14 0 0 0 780 710H796M766 665.0H791M808 710V620H826A14 14 0 0 1 840 634V651.0A14 14 0 0 1 826 665.0H808M826 665.0A14 14 0 0 1 840 679.0V710"/>
+          <path stroke-width="14" d="M637 889V742H675A24 24 0 0 1 699 766V791.5A24 24 0 0 1 675 815.5H637M675 815.5A24 24 0 0 1 699 839.5V889M723 889V773.0A31.0 31.0 0 0 1 785 773.0V889M723 796H785M809 889V764A22 22 0 0 1 831 742H864M809 808H858M872 742H938M905 742V889"/>
+        </svg>
+      </h1>
+      <p class="lede">Papelería bonita para el colegio, la oficina y la agenda, en Cochabamba.</p>
+      <div class="actions">
+        <a class="btn" href="#carpeta">Armar mi lista</a>
+        <a class="btn btn-line" href="tel:+59163926454">Llamar al 63926454</a>
+      </div>
+      <p class="status" data-status></p>
+    </div>
+    <div class="print">
+      <svg class="clip clip-back" viewBox="0 0 100 240" aria-hidden="true"><path d="M16 150V50A34 34 0 0 1 84 50V200A26 26 0 0 1 32 200V70A18 18 0 0 1 68 70V150"/></svg>
+      <img src="assets/estantes.jpg" width="1200" height="1600" fetchpriority="high" alt="Interior de Paper Kraft: pared de notas, reglas y stickers, y un estante con lapiceros y mochilas">
+      <svg class="clip clip-front" viewBox="0 0 100 240" aria-hidden="true"><path d="M32 60V200A26 26 0 0 0 84 200V60"/></svg>
+    </div>
   </header>
+
   <main>
-    <section class="hero" id="inicio">
-      <div class="hero-copy">
-        <p class="role">Papelería</p>
-        <h1>El sábado, <em>14:30.</em></h1>
-        <p class="lede">De lunes a viernes, de 10:00 a 19:00. El domingo no abre. 5,0 sobre 6 reseñas.</p>
-        <p class="status" data-status>Consultando el horario…</p>
-        <a class="btn" href="tel:+59163926454">Llamar al 63926454</a>
+    <section class="desk" id="carpeta">
+      <div class="desk-head">
+        <h2>Arma tu lista de útiles</h2>
+        <p>Abre la carpeta y toca lo que necesitas, o pega la lista del colegio tal como te la dieron.</p>
       </div>
-      <img src="assets/estantes.jpg" width="1200" height="1600" alt="Estantes de Librería Paper Kraft, con cuadernos, lapiceros y mochilas">
+      <div class="desk-body">
+        <div class="folder">
+          <div role="tablist" aria-label="Secciones de la tienda">
+            <button role="tab" type="button" id="t-escribir" class="c-escribir" aria-controls="p-escribir" aria-selected="true">Escribir</button>
+            <button role="tab" type="button" id="t-anotar" class="c-anotar" aria-controls="p-anotar" aria-selected="false" tabindex="-1">Anotar</button>
+            <button role="tab" type="button" id="t-medir" class="c-medir" aria-controls="p-medir" aria-selected="false" tabindex="-1">Medir</button>
+            <button role="tab" type="button" id="t-llevar" class="c-llevar" aria-controls="p-llevar" aria-selected="false" tabindex="-1">Llevar</button>
+            <button role="tab" type="button" id="t-papel" class="c-papel" aria-controls="p-papel" aria-selected="false" tabindex="-1">Papel</button>
+          </div>
+          <div role="tabpanel" id="p-escribir" class="panel c-escribir" aria-labelledby="t-escribir">
+            <img src="assets/secciones/escribir.jpg" width="720" height="720" loading="lazy" alt="Estante con cajas de lapiceros y portaminas de colores">
+            <div>
+              <p>Lapiceros, portaminas y borradores en todos los colores.</p>
+              <ul class="flags">
+                <li><button type="button" data-add="Lapiceros">Lapiceros</button></li>
+                <li><button type="button" data-add="Portaminas">Portaminas</button></li>
+                <li><button type="button" data-add="Borradores">Borradores</button></li>
+                <li><button type="button" data-add="Tajadores">Tajadores</button></li>
+              </ul>
+            </div>
+          </div>
+          <div role="tabpanel" id="p-anotar" class="panel c-anotar" aria-labelledby="t-anotar" hidden>
+            <img src="assets/secciones/anotar.jpg" width="720" height="720" loading="lazy" alt="Pared con notas adhesivas, banderitas y blocs">
+            <div>
+              <p>Notas para marcar el libro sin rayarlo y stickers para la agenda.</p>
+              <ul class="flags">
+                <li><button type="button" data-add="Notas adhesivas">Notas adhesivas</button></li>
+                <li><button type="button" data-add="Banderitas">Banderitas</button></li>
+                <li><button type="button" data-add="Stickers">Stickers</button></li>
+                <li><button type="button" data-add="Blocs de notas">Blocs de notas</button></li>
+              </ul>
+            </div>
+          </div>
+          <div role="tabpanel" id="p-medir" class="panel c-medir" aria-labelledby="t-medir" hidden>
+            <img src="assets/secciones/medir.jpg" width="720" height="720" loading="lazy" alt="Pared con juegos geométricos, reglas, tijeras y estiletes">
+            <div>
+              <p>Reglas, escuadras y lo que hace falta para cortar derecho.</p>
+              <ul class="flags">
+                <li><button type="button" data-add="Juego geométrico">Juego geométrico</button></li>
+                <li><button type="button" data-add="Regla">Regla</button></li>
+                <li><button type="button" data-add="Tijeras">Tijeras</button></li>
+                <li><button type="button" data-add="Estilete">Estilete</button></li>
+              </ul>
+            </div>
+          </div>
+          <div role="tabpanel" id="p-llevar" class="panel c-llevar" aria-labelledby="t-llevar" hidden>
+            <img src="assets/secciones/llevar.jpg" width="720" height="720" loading="lazy" alt="Mochilas rosada y lila sobre un estante con carpetas">
+            <div>
+              <p>Mochilas en tonos pastel y carpetas para que nada se doble.</p>
+              <ul class="flags">
+                <li><button type="button" data-add="Mochila">Mochila</button></li>
+                <li><button type="button" data-add="Carpetas">Carpetas</button></li>
+                <li><button type="button" data-add="Tablero de corcho">Tablero de corcho</button></li>
+              </ul>
+            </div>
+          </div>
+          <div role="tabpanel" id="p-papel" class="panel c-papel" aria-labelledby="t-papel" hidden>
+            <img src="assets/secciones/papel.jpg" width="720" height="720" loading="lazy" alt="Pilas de hojas y cajas con cintas decoradas">
+            <div>
+              <p>Hojas por paquete y cintas decoradas para el proyecto.</p>
+              <ul class="flags">
+                <li><button type="button" data-add="Paquete de hojas">Paquete de hojas</button></li>
+                <li><button type="button" data-add="Cintas decoradas">Cintas decoradas</button></li>
+                <li><button type="button" data-add="Cortadora de papel">Cortadora de papel</button></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <form class="sheet" id="lista">
+          <label for="utiles">Mi lista</label>
+          <textarea id="utiles" rows="8" maxlength="1500" placeholder="2 cuadernos&#10;1 juego geométrico&#10;Lapiceros de colores"></textarea>
+          <div class="actions">
+            <button class="btn" type="submit">Enviar por WhatsApp</button>
+            <button class="plain" type="button" data-clear>Borrar todo</button>
+          </div>
+          <p class="sr" role="status" data-live></p>
+        </form>
+      </div>
     </section>
 
-    <section class="sign">
-      <img src="assets/letrero.jpg" width="1200" height="1600" alt="Letrero circular amarillo de Paper Kraft, con un clip formando la K">
-      <div class="voices">
-        <blockquote>
-          <p>La papelería es muy bonita y tienen mucha variedad</p>
-          <p class="who">Amaya Flores orozco</p>
-        </blockquote>
-        <blockquote>
-          <p>Buena atención<br>Reserve y me mandaron a mi trabajo</p>
-          <p class="who">jean marco aruquipa loza</p>
-        </blockquote>
-      </div>
+    <section class="words" aria-label="Reseñas de clientes">
+      <figure>
+        <blockquote>La papelería es muy bonita y tienen <mark>mucha variedad</mark></blockquote>
+        <figcaption>Amaya Flores Orozco</figcaption>
+      </figure>
+      <figure>
+        <blockquote>Buena atención. Reservé y <mark>me mandaron a mi trabajo</mark></blockquote>
+        <figcaption>Jean Marco Aruquipa Loza</figcaption>
+      </figure>
+      <p class="score"><b>5,0</b> de 5 en Google, con 6 reseñas</p>
     </section>
 
-    <section class="sample" id="muestra">
-      <div>
-        <h2>De muestra.</h2>
-        <p>Agendas, sobres y cuadernos. Estos montos no están en la ficha.</p>
-      </div>
-      <ul class="slip">
-        <li><span>Agenda</span><b>35</b></li>
-        <li><span>Sobres manila, un paquete</span><b>18</b></li>
-        <li><span>Cuaderno</span><b>12</b></li>
-        <li><span>Mochila</span><b>90</b></li>
-      </ul>
+    <section class="week" id="semana">
+      <h2>La semana en Paper Kraft</h2>
+      <ol>
+          <li data-days="1"><span>Lunes</span><strong>10:00<i> a </i>19:00</strong></li>
+          <li data-days="2"><span>Martes</span><strong>10:00<i> a </i>19:00</strong></li>
+          <li data-days="3"><span>Miércoles</span><strong>10:00<i> a </i>19:00</strong></li>
+          <li data-days="4"><span>Jueves</span><strong>10:00<i> a </i>19:00</strong></li>
+          <li data-days="5"><span>Viernes</span><strong>10:00<i> a </i>19:00</strong></li>
+          <li data-days="6"><span>Sábado</span><strong>09:00<i> a </i>14:30</strong></li>
+          <li data-days="0"><span>Domingo</span><strong>Cerrado</strong></li>
+      </ol>
     </section>
 
-    <section class="visit">
-      <div id="horario">
-        <h2>El reloj.</h2>
-        <ol class="hours">
-          <li data-days="1,2,3,4,5"><span>Lunes a viernes</span><strong>10:00 – 19:00</strong></li>
-          <li data-day="6"><span>Sábado</span><strong>09:00 – 14:30</strong></li>
-          <li data-day="0"><span>Domingo</span><strong>Cerrado</strong></li>
-        </ol>
+    <section class="find" id="llegar">
+      <img src="assets/letrero.jpg" width="1200" height="1600" loading="lazy" alt="Letrero redondo de Paper Kraft, amarillo con borde azul y un clip que forma la K">
+      <div class="find-copy">
+        <h2>Busca el círculo amarillo</h2>
+        <p>Es el letrero de la tienda, con un clip que forma la K. Abre la ruta en el mapa y, si no nos encuentras, llama.</p>
+        <div class="actions">
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=-17.3933911,-66.1517239" target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="btn btn-line" href="tel:+59163926454">Llamar al 63926454</a>
+        </div>
       </div>
-      <div class="where" id="donde">
-        <h2>El punto</h2>
-        <p>La ficha no trae la calle. En el mapa el punto es el plus code JR4X+J8, en Cochabamba.</p>
-        <p class="phone"><a href="tel:+59163926454">63926454</a></p>
-        <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=-17.3933911,-66.1517239">Cómo llegar</a>
-      </div>
+      <iframe title="Mapa de Librería Paper Kraft" src="https://maps.google.com/maps?q=-17.3933911,-66.1517239&amp;z=17&amp;output=embed" loading="lazy"></iframe>
     </section>
-    <iframe title="Mapa de Librería Paper Kraft" src="https://maps.google.com/maps?q=-17.3933911,-66.1517239&amp;z=17&amp;output=embed" loading="lazy"></iframe>
   </main>
+
   <footer>
     <p>Librería Paper Kraft, Cochabamba</p>
-    <p>Horario, teléfono, reseñas y fotos salen de la ficha de Google. La ficha no trae una calle usable. Los precios son una muestra.</p>
+    <p><a href="tel:+59163926454">63926454</a></p>
   </footer>
-  <a class="call-float" href="tel:+59163926454">Llamar</a>
   <script src="script.js"></script>
 </body>
 </html>

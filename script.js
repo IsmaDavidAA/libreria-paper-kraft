@@ -50,38 +50,76 @@ function renderStatus() {
   const day = days[map.weekday];
   const mins = Number(map.hour) * 60 + Number(map.minute);
   el.textContent = statusFor(day, mins);
-  document.querySelectorAll("[data-day], [data-days]").forEach((row) => {
-    const list = (row.dataset.days || row.dataset.day).split(",").map(Number);
+  document.querySelectorAll("[data-days]").forEach((row) => {
+    const list = row.dataset.days.split(",").map(Number);
     row.classList.toggle("is-today", list.includes(day));
   });
 }
 
-function setupHeader() {
-  const toggle = document.querySelector(".nav-toggle");
-  const menu = document.querySelector("#menu");
-  const hero = document.querySelector(".hero");
-  const cue = hero ? hero.querySelector(".btn") || hero : null;
-  const float = document.querySelector(".call-float");
-  if (!toggle || !menu) return;
-  toggle.addEventListener("click", () => {
-    const open = menu.classList.toggle("is-open");
-    toggle.setAttribute("aria-expanded", String(open));
-  });
-  menu.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      menu.classList.remove("is-open");
-      toggle.setAttribute("aria-expanded", "false");
+const PHONE = "59163926454";
+
+function setupFolder() {
+  const tabs = [...document.querySelectorAll("[role=tab]")];
+  function open(tab) {
+    tabs.forEach((other) => {
+      const on = other === tab;
+      other.setAttribute("aria-selected", String(on));
+      other.tabIndex = on ? 0 : -1;
+      document.getElementById(other.getAttribute("aria-controls")).hidden = !on;
+    });
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => open(tab));
+    tab.addEventListener("keydown", (event) => {
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[event.key];
+      if (to === undefined) return;
+      event.preventDefault();
+      const next = tabs[(to + tabs.length) % tabs.length];
+      open(next);
+      next.focus();
     });
   });
-  const onScroll = () => {
-    if (!float || !cue) return;
-    float.classList.toggle("is-visible", cue.getBoundingClientRect().bottom < 72);
-  };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("hashchange", onScroll);
-  onScroll();
+}
+
+function setupSheet() {
+  const form = document.querySelector("#lista");
+  const sheet = document.querySelector("#utiles");
+  const live = document.querySelector("[data-live]");
+  const flags = [...document.querySelectorAll("[data-add]")];
+  const lines = () => sheet.value.split("\n").map((line) => line.trim()).filter(Boolean);
+
+  function sync() {
+    const now = lines();
+    flags.forEach((flag) => flag.setAttribute("aria-pressed", String(now.includes(flag.dataset.add))));
+  }
+
+  flags.forEach((flag) => flag.addEventListener("click", () => {
+    const name = flag.dataset.add;
+    const now = lines();
+    const had = now.includes(name);
+    sheet.value = (had ? now.filter((line) => line !== name) : [...now, name]).join("\n");
+    sheet.scrollTop = sheet.scrollHeight;
+    live.textContent = name + (had ? " salió de tu lista" : " está en tu lista");
+    sync();
+  }));
+  sheet.addEventListener("input", sync);
+  document.querySelector("[data-clear]").addEventListener("click", () => {
+    sheet.value = "";
+    sync();
+    sheet.focus();
+  });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const now = lines();
+    const text = now.length
+      ? "Hola, quiero consultar precio y disponibilidad de:\n" + now.map((line) => "- " + line).join("\n")
+      : "Hola, quiero hacer una consulta.";
+    window.open("https://wa.me/" + PHONE + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+  });
+  sync();
 }
 
 renderStatus();
-setupHeader();
+setupFolder();
+setupSheet();
 setInterval(renderStatus, 60000);
